@@ -6,7 +6,6 @@ A production-grade Human Resource Management System designed for small to medium
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript)
 ![Django](https://img.shields.io/badge/Django-5.0-092E20?logo=django)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-4169E1?logo=postgresql)
-![License](https://img.shields.io/badge/License-MIT-green)
 
 ---
 
@@ -224,12 +223,6 @@ HMS-Lite/
 
 ---
 
-## 📄 License
-
-This project is licensed under the MIT License.
-
----
-
 ## 👨‍💻 Author
 
-Built with ❤️ for learning and demonstration purposes.
+Dhananjay Pundir
