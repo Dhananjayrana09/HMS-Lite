@@ -54,12 +54,8 @@ export function AuthLayout({ children }: AuthLayoutProps) {
           >
             <Building2 className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">
-            HRMS Lite
-          </h1>
-          <p className="text-brand-200 mt-2 text-sm">
-            Human Resource Management System
-          </p>
+          <h1 className="text-3xl font-bold text-white tracking-tight">HRMS Lite</h1>
+          <p className="text-brand-200 mt-2 text-sm">Human Resource Management System</p>
         </div>
 
         {/* Form card with glassmorphism */}

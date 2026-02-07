@@ -2,11 +2,7 @@
  * Centralized API client with interceptors for auth and error handling.
  */
 
-import axios, {
-  type AxiosError,
-  type AxiosInstance,
-  type InternalAxiosRequestConfig,
-} from "axios";
+import axios, { type AxiosError, type AxiosInstance, type InternalAxiosRequestConfig } from "axios";
 import type { ApiError } from "@/types";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
@@ -81,11 +77,7 @@ apiClient.interceptors.response.use(
 export const getErrorMessage = (error: unknown): string => {
   if (axios.isAxiosError(error)) {
     const apiError = error.response?.data as ApiError;
-    return (
-      apiError?.error?.message ||
-      error.message ||
-      "An unexpected error occurred"
-    );
+    return apiError?.error?.message || error.message || "An unexpected error occurred";
   }
   if (error instanceof Error) {
     return error.message;

@@ -24,15 +24,10 @@ export const employeesApi = {
   /**
    * Get paginated list of employees.
    */
-  getAll: async (
-    filters?: EmployeeFilters,
-  ): Promise<PaginatedResponse<EmployeeListItem>> => {
-    const { data } = await apiClient.get<PaginatedResponse<EmployeeListItem>>(
-      "/employees/",
-      {
-        params: filters,
-      },
-    );
+  getAll: async (filters?: EmployeeFilters): Promise<PaginatedResponse<EmployeeListItem>> => {
+    const { data } = await apiClient.get<PaginatedResponse<EmployeeListItem>>("/employees/", {
+      params: filters,
+    });
     return data;
   },
 
@@ -55,14 +50,8 @@ export const employeesApi = {
   /**
    * Update an employee.
    */
-  update: async (
-    id: number,
-    employee: UpdateEmployeeDto,
-  ): Promise<Employee> => {
-    const { data } = await apiClient.patch<Employee>(
-      `/employees/${id}/`,
-      employee,
-    );
+  update: async (id: number, employee: UpdateEmployeeDto): Promise<Employee> => {
+    const { data } = await apiClient.patch<Employee>(`/employees/${id}/`, employee);
     return data;
   },
 
@@ -94,9 +83,7 @@ export const departmentsApi = {
    * Get all departments.
    */
   getAll: async (): Promise<Department[]> => {
-    const { data } = await apiClient.get<Department[]>(
-      "/employees/departments/",
-    );
+    const { data } = await apiClient.get<Department[]>("/employees/departments/");
     return data;
   },
 
@@ -104,23 +91,15 @@ export const departmentsApi = {
    * Get department by ID.
    */
   getById: async (id: number): Promise<Department> => {
-    const { data } = await apiClient.get<Department>(
-      `/employees/departments/${id}/`,
-    );
+    const { data } = await apiClient.get<Department>(`/employees/departments/${id}/`);
     return data;
   },
 
   /**
    * Create a department.
    */
-  create: async (department: {
-    name: string;
-    description?: string;
-  }): Promise<Department> => {
-    const { data } = await apiClient.post<Department>(
-      "/employees/departments/",
-      department,
-    );
+  create: async (department: { name: string; description?: string }): Promise<Department> => {
+    const { data } = await apiClient.post<Department>("/employees/departments/", department);
     return data;
   },
 };

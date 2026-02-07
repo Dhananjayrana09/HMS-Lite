@@ -12,19 +12,13 @@ interface EmployeeTableProps {
   onDelete?: (employee: EmployeeListItem) => void;
 }
 
-export function EmployeeTable({
-  employees,
-  isLoading,
-  onDelete,
-}: EmployeeTableProps) {
+export function EmployeeTable({ employees, isLoading, onDelete }: EmployeeTableProps) {
   const columns = [
     {
       key: "employee_id",
       header: "ID",
       render: (employee: EmployeeListItem) => (
-        <span className="font-mono text-sm text-gray-600">
-          {employee.employee_id}
-        </span>
+        <span className="font-mono text-sm text-gray-600">{employee.employee_id}</span>
       ),
     },
     {
@@ -53,9 +47,7 @@ export function EmployeeTable({
       key: "hire_date",
       header: "Hire Date",
       render: (employee: EmployeeListItem) => (
-        <span className="text-gray-600">
-          {new Date(employee.hire_date).toLocaleDateString()}
-        </span>
+        <span className="text-gray-600">{new Date(employee.hire_date).toLocaleDateString()}</span>
       ),
     },
     {

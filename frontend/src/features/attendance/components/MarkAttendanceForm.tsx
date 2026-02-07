@@ -26,10 +26,7 @@ interface MarkAttendanceFormProps {
   onCancel?: () => void;
 }
 
-export function MarkAttendanceForm({
-  onSuccess,
-  onCancel,
-}: MarkAttendanceFormProps) {
+export function MarkAttendanceForm({ onSuccess, onCancel }: MarkAttendanceFormProps) {
   const { data: employeesData } = useEmployees();
   const markAttendance = useMarkAttendance();
 
@@ -52,9 +49,7 @@ export function MarkAttendanceForm({
   const employeeOptions =
     employeesData?.results.map((emp: Employee) => {
       // Check if employee already has an attendance record for this date
-      const isAlreadyMarked = dailyAttendance?.results.some(
-        (record) => record.employee === emp.id,
-      );
+      const isAlreadyMarked = dailyAttendance?.results.some((record) => record.employee === emp.id);
 
       return {
         value: emp.id,
@@ -66,18 +61,13 @@ export function MarkAttendanceForm({
   // Check if times should be disabled based on status
   const isTimeDisabled = STATUS_WITHOUT_TIMES.includes(formData.status);
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => {
       const newData = { ...prev, [name]: value };
 
       // Clear times when switching to absent/leave status
-      if (
-        name === "status" &&
-        STATUS_WITHOUT_TIMES.includes(value as AttendanceStatus)
-      ) {
+      if (name === "status" && STATUS_WITHOUT_TIMES.includes(value as AttendanceStatus)) {
         newData.check_in_time = "";
         newData.check_out_time = "";
       }
@@ -97,8 +87,7 @@ export function MarkAttendanceForm({
 
     // Check-out requires check-in
     if (formData.check_out_time && !formData.check_in_time) {
-      newErrors.check_in_time =
-        "Check-in time is required when check-out time is provided";
+      newErrors.check_in_time = "Check-in time is required when check-out time is provided";
     }
 
     // Check-out must be after check-in
@@ -195,9 +184,7 @@ export function MarkAttendanceForm({
           onChange={handleChange}
           error={errors.check_in_time}
           disabled={isTimeDisabled}
-          helperText={
-            isTimeDisabled ? "Not applicable for this status" : undefined
-          }
+          helperText={isTimeDisabled ? "Not applicable for this status" : undefined}
         />
         <Input
           label="Check-out Time"
@@ -207,9 +194,7 @@ export function MarkAttendanceForm({
           onChange={handleChange}
           error={errors.check_out_time}
           disabled={isTimeDisabled}
-          helperText={
-            isTimeDisabled ? "Not applicable for this status" : undefined
-          }
+          helperText={isTimeDisabled ? "Not applicable for this status" : undefined}
         />
       </div>
 

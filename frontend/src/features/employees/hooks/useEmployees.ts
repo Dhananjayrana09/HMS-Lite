@@ -12,8 +12,7 @@ import { getErrorMessage } from "@/services/api";
 export const employeeKeys = {
   all: ["employees"] as const,
   lists: () => [...employeeKeys.all, "list"] as const,
-  list: (filters: Record<string, unknown>) =>
-    [...employeeKeys.lists(), filters] as const,
+  list: (filters: Record<string, unknown>) => [...employeeKeys.lists(), filters] as const,
   details: () => [...employeeKeys.all, "detail"] as const,
   detail: (id: number) => [...employeeKeys.details(), id] as const,
   stats: () => [...employeeKeys.all, "stats"] as const,
@@ -24,10 +23,7 @@ export const departmentKeys = {
 };
 
 // Employees hooks
-export function useEmployees(filters?: {
-  department?: number;
-  search?: string;
-}) {
+export function useEmployees(filters?: { department?: number; search?: string }) {
   return useQuery({
     queryKey: employeeKeys.list(filters || {}),
     queryFn: () => employeesApi.getAll(filters),

@@ -2,12 +2,7 @@
  * Attendance feature types.
  */
 
-export type AttendanceStatus =
-  | "present"
-  | "absent"
-  | "half_day"
-  | "leave"
-  | "late";
+export type AttendanceStatus = "present" | "absent" | "half_day" | "leave" | "late";
 
 export interface Attendance {
   id: number;

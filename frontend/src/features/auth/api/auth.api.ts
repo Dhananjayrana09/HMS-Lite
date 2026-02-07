@@ -3,22 +3,14 @@
  */
 
 import { apiClient } from "@/services/api";
-import type {
-  AuthTokens,
-  AuthUser,
-  LoginCredentials,
-  RegisterData,
-} from "../types";
+import type { AuthTokens, AuthUser, LoginCredentials, RegisterData } from "../types";
 
 export const authApi = {
   /**
    * Login with email and password.
    */
   login: async (credentials: LoginCredentials): Promise<AuthTokens> => {
-    const { data } = await apiClient.post<AuthTokens>(
-      "/auth/login/",
-      credentials,
-    );
+    const { data } = await apiClient.post<AuthTokens>("/auth/login/", credentials);
     return data;
   },
 
@@ -40,9 +32,7 @@ export const authApi = {
   /**
    * Register a new user.
    */
-  register: async (
-    userData: RegisterData,
-  ): Promise<{ user: AuthUser; tokens: AuthTokens }> => {
+  register: async (userData: RegisterData): Promise<{ user: AuthUser; tokens: AuthTokens }> => {
     const { data } = await apiClient.post<{
       user: AuthUser;
       tokens: AuthTokens;
@@ -54,12 +44,9 @@ export const authApi = {
    * Refresh access token.
    */
   refreshToken: async (refreshToken: string): Promise<{ access: string }> => {
-    const { data } = await apiClient.post<{ access: string }>(
-      "/auth/refresh/",
-      {
-        refresh: refreshToken,
-      },
-    );
+    const { data } = await apiClient.post<{ access: string }>("/auth/refresh/", {
+      refresh: refreshToken,
+    });
     return data;
   },
 };

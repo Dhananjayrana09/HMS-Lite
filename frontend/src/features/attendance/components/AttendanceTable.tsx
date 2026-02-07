@@ -29,10 +29,7 @@ const statusLabels: Record<AttendanceStatus, string> = {
   late: "Late",
 };
 
-export function AttendanceTable({
-  attendance,
-  isLoading,
-}: AttendanceTableProps) {
+export function AttendanceTable({ attendance, isLoading }: AttendanceTableProps) {
   const columns = [
     {
       key: "date",
@@ -61,9 +58,7 @@ export function AttendanceTable({
       key: "status",
       header: "Status",
       render: (record: Attendance) => (
-        <Badge variant={statusBadgeVariant[record.status]}>
-          {statusLabels[record.status]}
-        </Badge>
+        <Badge variant={statusBadgeVariant[record.status]}>{statusLabels[record.status]}</Badge>
       ),
     },
     {
@@ -84,9 +79,7 @@ export function AttendanceTable({
       key: "notes",
       header: "Notes",
       render: (record: Attendance) => (
-        <span className="text-gray-500 text-sm truncate max-w-xs block">
-          {record.notes || "-"}
-        </span>
+        <span className="text-gray-500 text-sm truncate max-w-xs block">{record.notes || "-"}</span>
       ),
     },
   ];

@@ -18,9 +18,7 @@ const sizeClasses = {
 export function Spinner({ size = "md", className = "" }: SpinnerProps) {
   return (
     <div className={`flex items-center justify-center ${className}`}>
-      <Loader2
-        className={`animate-spin text-indigo-600 ${sizeClasses[size]}`}
-      />
+      <Loader2 className={`animate-spin text-indigo-600 ${sizeClasses[size]}`} />
     </div>
   );
 }

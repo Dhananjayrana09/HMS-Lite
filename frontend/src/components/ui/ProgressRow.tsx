@@ -25,13 +25,7 @@ const colorStyles = {
   rose: "bg-rose-500",
 };
 
-export function ProgressRow({
-  label,
-  current,
-  total,
-  icon,
-  color = "blue",
-}: ProgressRowProps) {
+export function ProgressRow({ label, current, total, icon, color = "blue" }: ProgressRowProps) {
   const percentage = total > 0 ? Math.round((current / total) * 100) : 0;
 
   return (
@@ -46,9 +40,7 @@ export function ProgressRow({
       {/* Content */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between mb-1.5">
-          <span className="text-sm font-medium text-gray-900 truncate">
-            {label}
-          </span>
+          <span className="text-sm font-medium text-gray-900 truncate">{label}</span>
           <span className="text-sm text-gray-500 shrink-0 ml-2">
             {current}/{total}
           </span>

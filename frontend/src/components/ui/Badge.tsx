@@ -19,12 +19,7 @@ const variantClasses = {
   brand: "badge-brand",
 };
 
-export function Badge({
-  variant = "neutral",
-  children,
-  className = "",
-  dot = false,
-}: BadgeProps) {
+export function Badge({ variant = "neutral", children, className = "", dot = false }: BadgeProps) {
   return (
     <span className={`badge ${variantClasses[variant]} ${className}`}>
       {dot && (

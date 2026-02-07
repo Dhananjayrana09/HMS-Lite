@@ -59,9 +59,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           <span className="shrink-0">{leftIcon}</span>
         ) : null}
         {children}
-        {rightIcon && !isLoading && (
-          <span className="shrink-0">{rightIcon}</span>
-        )}
+        {rightIcon && !isLoading && <span className="shrink-0">{rightIcon}</span>}
       </button>
     );
   },

@@ -3,13 +3,7 @@
  */
 
 import { NavLink } from "react-router-dom";
-import {
-  LayoutDashboard,
-  Users,
-  CalendarCheck,
-  LogOut,
-  Building2,
-} from "lucide-react";
+import { LayoutDashboard, Users, CalendarCheck, LogOut, Building2 } from "lucide-react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 
 const navItems = [
@@ -31,12 +25,8 @@ export function Sidebar() {
           <Building2 className="w-5 h-5 text-white" />
         </div>
         <div className="ml-3">
-          <span className="text-base font-bold text-white tracking-tight">
-            HRMS Lite
-          </span>
-          <span className="block text-xs text-slate-400 -mt-0.5">
-            Workforce Management
-          </span>
+          <span className="text-base font-bold text-white tracking-tight">HRMS Lite</span>
+          <span className="block text-xs text-slate-400 -mt-0.5">Workforce Management</span>
         </div>
       </div>
 
@@ -74,9 +64,7 @@ export function Sidebar() {
                   <item.icon className="w-4 h-4" />
                 </div>
                 {item.label}
-                {isActive && (
-                  <div className="ml-auto w-1.5 h-1.5 rounded-full bg-brand-400" />
-                )}
+                {isActive && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-brand-400" />}
               </>
             )}
           </NavLink>
@@ -96,17 +84,13 @@ export function Sidebar() {
               ring-2 ring-white/20
             "
           >
-            {user?.first_name?.[0]?.toUpperCase() ||
-              user?.email?.[0]?.toUpperCase() ||
-              "U"}
+            {user?.first_name?.[0]?.toUpperCase() || user?.email?.[0]?.toUpperCase() || "U"}
           </div>
           <div className="ml-3 flex-1 min-w-0">
             <p className="text-sm font-medium text-white truncate">
               {user?.full_name || "Admin User"}
             </p>
-            <p className="text-xs text-slate-400 truncate">
-              {user?.email || "admin@hrms.com"}
-            </p>
+            <p className="text-xs text-slate-400 truncate">{user?.email || "admin@hrms.com"}</p>
           </div>
         </div>
 

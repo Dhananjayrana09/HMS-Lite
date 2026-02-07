@@ -8,12 +8,7 @@ import { Toaster } from "react-hot-toast";
 
 import { AuthProvider, useAuth } from "@/features/auth";
 import { PrivateRoute } from "@/routes";
-import {
-  LoginPage,
-  DashboardPage,
-  EmployeesPage,
-  AttendancePage,
-} from "@/pages";
+import { LoginPage, DashboardPage, EmployeesPage, AttendancePage } from "@/pages";
 
 // Create React Query client
 const queryClient = new QueryClient({

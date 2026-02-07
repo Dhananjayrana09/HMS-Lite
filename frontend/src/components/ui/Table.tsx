@@ -58,10 +58,7 @@ export function Table<T>({
         <tbody>
           {data.length === 0 ? (
             <tr>
-              <td
-                colSpan={columns.length}
-                className="px-5 py-12 text-center text-slate-400"
-              >
+              <td colSpan={columns.length} className="px-5 py-12 text-center text-slate-400">
                 {emptyMessage}
               </td>
             </tr>
@@ -76,9 +73,7 @@ export function Table<T>({
                   <td key={column.key} className={column.className || ""}>
                     {column.render
                       ? column.render(item)
-                      : ((item as Record<string, unknown>)[
-                          column.key
-                        ] as ReactNode)}
+                      : ((item as Record<string, unknown>)[column.key] as ReactNode)}
                   </td>
                 ))}
               </tr>

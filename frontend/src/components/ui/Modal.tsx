@@ -20,13 +20,7 @@ const sizeClasses = {
   xl: "max-w-xl",
 };
 
-export function Modal({
-  isOpen,
-  onClose,
-  title,
-  children,
-  size = "md",
-}: ModalProps) {
+export function Modal({ isOpen, onClose, title, children, size = "md" }: ModalProps) {
   const handleEscape = useCallback(
     (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -74,10 +68,7 @@ export function Modal({
           {/* Header */}
           {title && (
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-              <h3
-                id="modal-title"
-                className="text-lg font-semibold text-slate-900"
-              >
+              <h3 id="modal-title" className="text-lg font-semibold text-slate-900">
                 {title}
               </h3>
               <button

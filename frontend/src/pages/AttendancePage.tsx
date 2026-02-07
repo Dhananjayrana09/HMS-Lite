@@ -7,11 +7,7 @@ import { Plus, ClipboardList } from "lucide-react";
 import { MainLayout } from "@/layouts";
 import { Card, CardBody, Button, Select, Modal } from "@/components/ui";
 import { PageSpinner, EmptyState } from "@/components/feedback";
-import {
-  AttendanceTable,
-  MarkAttendanceForm,
-  useAttendance,
-} from "@/features/attendance";
+import { AttendanceTable, MarkAttendanceForm, useAttendance } from "@/features/attendance";
 import { useEmployees } from "@/features/employees";
 
 export function AttendancePage() {
@@ -45,17 +41,10 @@ export function AttendancePage() {
         {/* Page Header */}
         <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-              Attendance
-            </h1>
-            <p className="text-slate-500 mt-1">
-              Track and manage daily attendance
-            </p>
+            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Attendance</h1>
+            <p className="text-slate-500 mt-1">Track and manage daily attendance</p>
           </div>
-          <Button
-            leftIcon={<Plus className="w-4 h-4" />}
-            onClick={() => setIsMarkModalOpen(true)}
-          >
+          <Button leftIcon={<Plus className="w-4 h-4" />} onClick={() => setIsMarkModalOpen(true)}>
             Mark Attendance
           </Button>
         </header>

@@ -48,9 +48,7 @@ export function ActionItem({
           ${isPrimary ? "bg-indigo-500" : "bg-white border border-gray-200"}
         `}
       >
-        <span className={isPrimary ? "text-white" : "text-gray-600"}>
-          {icon}
-        </span>
+        <span className={isPrimary ? "text-white" : "text-gray-600"}>{icon}</span>
       </div>
 
       {/* Text */}

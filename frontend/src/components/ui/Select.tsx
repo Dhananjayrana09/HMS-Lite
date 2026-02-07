@@ -42,18 +42,13 @@ export function Select({
   const selectId = id || label?.toLowerCase().replace(/\s+/g, "-");
 
   // Find selected option label
-  const selectedOption = options.find(
-    (opt) => String(opt.value) === String(value),
-  );
+  const selectedOption = options.find((opt) => String(opt.value) === String(value));
   const displayValue = selectedOption?.label || placeholder;
 
   // Close on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(e.target as Node)
-      ) {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setIsOpen(false);
       }
     };
@@ -85,9 +80,7 @@ export function Select({
           if (!isOpen) {
             setIsOpen(true);
           } else {
-            setHighlightedIndex((prev) =>
-              prev < options.length - 1 ? prev + 1 : prev,
-            );
+            setHighlightedIndex((prev) => (prev < options.length - 1 ? prev + 1 : prev));
           }
           break;
         case "ArrowUp":

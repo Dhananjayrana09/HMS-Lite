@@ -1,9 +1,9 @@
 /**
- * Employees page with table and add modal.
+ * Employees page with debounced search and proper error handling.
  */
 
 import { useState } from "react";
-import { Plus, Search, Users } from "lucide-react";
+import { Plus, Search, Users, AlertCircle } from "lucide-react";
 import { MainLayout } from "@/layouts";
 import { Card, CardBody, Button, Select, Modal } from "@/components/ui";
 import { PageSpinner, EmptyState } from "@/components/feedback";
@@ -14,15 +14,18 @@ import {
   useDepartments,
   useDeleteEmployee,
 } from "@/features/employees";
+import { useDebounce } from "@/hooks/useDebounce";
 import type { EmployeeListItem } from "@/features/employees/types";
 
 export function EmployeesPage() {
   const [search, setSearch] = useState("");
   const [departmentFilter, setDepartmentFilter] = useState("");
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [deleteConfirm, setDeleteConfirm] = useState<EmployeeListItem | null>(
-    null,
-  );
+  const [deleteConfirm, setDeleteConfirm] = useState<EmployeeListItem | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  // Debounce search for performance (300ms delay)
+  const debouncedSearch = useDebounce(search, 300);
 
   const { data: departments } = useDepartments();
   const {
@@ -30,7 +33,7 @@ export function EmployeesPage() {
     isLoading,
     refetch,
   } = useEmployees({
-    search: search || undefined,
+    search: debouncedSearch || undefined,
     department: departmentFilter ? parseInt(departmentFilter, 10) : undefined,
   });
   const deleteEmployee = useDeleteEmployee();
@@ -41,10 +44,25 @@ export function EmployeesPage() {
   ];
 
   const handleDelete = async () => {
-    if (deleteConfirm) {
+    if (!deleteConfirm) return;
+
+    setDeleteError(null);
+
+    try {
       await deleteEmployee.mutateAsync(deleteConfirm.id);
       setDeleteConfirm(null);
+      // Refetch to update the list
+      refetch();
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Failed to delete employee. Please try again.";
+      setDeleteError(message);
     }
+  };
+
+  const handleCloseDeleteModal = () => {
+    setDeleteConfirm(null);
+    setDeleteError(null);
   };
 
   const employees = employeesData?.results || [];
@@ -55,17 +73,10 @@ export function EmployeesPage() {
         {/* Page Header */}
         <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-              Employees
-            </h1>
-            <p className="text-slate-500 mt-1">
-              Manage your organization's employees
-            </p>
+            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Employees</h1>
+            <p className="text-slate-500 mt-1">Manage your organization's employees</p>
           </div>
-          <Button
-            leftIcon={<Plus className="w-4 h-4" />}
-            onClick={() => setIsAddModalOpen(true)}
-          >
+          <Button leftIcon={<Plus className="w-4 h-4" />} onClick={() => setIsAddModalOpen(true)}>
             Add Employee
           </Button>
         </header>
@@ -101,13 +112,19 @@ export function EmployeesPage() {
         <Card>
           {isLoading ? (
             <PageSpinner />
-          ) : employees.length === 0 && !search && !departmentFilter ? (
+          ) : employees.length === 0 && !debouncedSearch && !departmentFilter ? (
             <EmptyState
               title="No employees yet"
               description="Get started by adding your first employee to the system."
               actionLabel="Add Employee"
               onAction={() => setIsAddModalOpen(true)}
               icon={<Users className="w-12 h-12" />}
+            />
+          ) : employees.length === 0 ? (
+            <EmptyState
+              title="No results found"
+              description="Try adjusting your search or filter criteria."
+              icon={<Search className="w-12 h-12" />}
             />
           ) : (
             <EmployeeTable
@@ -135,31 +152,34 @@ export function EmployeesPage() {
         </Modal>
 
         {/* Delete Confirmation Modal */}
-        <Modal
-          isOpen={!!deleteConfirm}
-          onClose={() => setDeleteConfirm(null)}
-          title="Delete Employee"
-        >
+        <Modal isOpen={!!deleteConfirm} onClose={handleCloseDeleteModal} title="Delete Employee">
           <div className="space-y-4">
+            {/* Error message */}
+            {deleteError && (
+              <div
+                className="flex items-center gap-3 p-4 rounded-lg bg-red-50 border border-red-100 text-red-700 text-sm"
+                role="alert"
+              >
+                <AlertCircle className="w-5 h-5 shrink-0" />
+                <span>{deleteError}</span>
+              </div>
+            )}
+
             <p className="text-slate-600">
               Are you sure you want to delete{" "}
-              <span className="font-semibold text-slate-900">
-                {deleteConfirm?.full_name}
-              </span>
-              ? This action cannot be undone.
+              <span className="font-semibold text-slate-900">{deleteConfirm?.full_name}</span>? This
+              action cannot be undone.
             </p>
+
             <div className="flex justify-end gap-3">
               <Button
                 variant="secondary"
-                onClick={() => setDeleteConfirm(null)}
+                onClick={handleCloseDeleteModal}
+                disabled={deleteEmployee.isPending}
               >
                 Cancel
               </Button>
-              <Button
-                variant="danger"
-                onClick={handleDelete}
-                isLoading={deleteEmployee.isPending}
-              >
+              <Button variant="danger" onClick={handleDelete} isLoading={deleteEmployee.isPending}>
                 Delete
               </Button>
             </div>

@@ -1,11 +1,12 @@
 /**
- * Employee form component for creating/editing employees.
+ * Employee form component with Zod validation.
  */
 
 import { useState } from "react";
 import { Button, Input, Select } from "@/components/ui";
 import { useDepartments, useCreateEmployee } from "../hooks";
 import { getErrorMessage, getFieldErrors } from "@/services/api";
+import { employeeFormSchema, validateForm } from "@/lib/validations";
 
 interface EmployeeFormProps {
   onSuccess?: () => void;
@@ -34,16 +35,34 @@ export function EmployeeForm({ onSuccess, onCancel }: EmployeeFormProps) {
     })) || [];
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement> | { target: { value: string } },
+    fieldName?: string,
   ) => {
-    const { name, value } = e.target;
+    const name = fieldName || ("name" in e.target ? e.target.name : "");
+    const value = e.target.value;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    setErrors((prev) => ({ ...prev, [name]: "" }));
+    // Clear error when user starts typing
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: "" }));
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
+
+    // Client-side validation with Zod
+    const validationData = {
+      ...formData,
+      department_id: formData.department_id ? parseInt(formData.department_id, 10) : undefined,
+    };
+
+    const validation = validateForm(employeeFormSchema, validationData);
+
+    if (!validation.success) {
+      setErrors(validation.errors);
+      return;
+    }
 
     try {
       await createEmployee.mutateAsync({
@@ -52,6 +71,7 @@ export function EmployeeForm({ onSuccess, onCancel }: EmployeeFormProps) {
       });
       onSuccess?.();
     } catch (error) {
+      // Handle server-side validation errors
       const fieldErrors = getFieldErrors(error);
       const newErrors: Record<string, string> = {};
       Object.entries(fieldErrors).forEach(([key, messages]) => {
@@ -67,7 +87,10 @@ export function EmployeeForm({ onSuccess, onCancel }: EmployeeFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {errors.general && (
-        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm">
+        <div
+          className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm"
+          role="alert"
+        >
           {errors.general}
         </div>
       )}
@@ -80,6 +103,7 @@ export function EmployeeForm({ onSuccess, onCancel }: EmployeeFormProps) {
           onChange={handleChange}
           placeholder="EMP001"
           error={errors.employee_id}
+          helperText="Format: EMP followed by numbers (e.g., EMP001)"
           required
         />
         <Input
@@ -107,13 +131,12 @@ export function EmployeeForm({ onSuccess, onCancel }: EmployeeFormProps) {
       <div className="grid grid-cols-2 gap-4">
         <Select
           label="Department"
-          name="department_id"
+          id="department_id"
           value={formData.department_id}
-          onChange={handleChange}
+          onChange={(e) => handleChange(e, "department_id")}
           options={departmentOptions}
           placeholder="Select department"
           error={errors.department_id}
-          required
         />
         <Input
           label="Hire Date"
@@ -122,6 +145,7 @@ export function EmployeeForm({ onSuccess, onCancel }: EmployeeFormProps) {
           value={formData.hire_date}
           onChange={handleChange}
           error={errors.hire_date}
+          max={new Date().toISOString().split("T")[0]}
           required
         />
       </div>

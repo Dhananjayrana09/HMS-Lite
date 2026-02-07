@@ -22,15 +22,9 @@ export function ErrorState({
         <AlertCircle className="w-8 h-8 text-red-600" />
       </div>
       <h3 className="text-lg font-medium text-gray-900 mb-1">{title}</h3>
-      <p className="text-sm text-gray-500 text-center max-w-sm mb-4">
-        {message}
-      </p>
+      <p className="text-sm text-gray-500 text-center max-w-sm mb-4">{message}</p>
       {onRetry && (
-        <Button
-          variant="secondary"
-          onClick={onRetry}
-          leftIcon={<RefreshCw className="w-4 h-4" />}
-        >
+        <Button variant="secondary" onClick={onRetry} leftIcon={<RefreshCw className="w-4 h-4" />}>
           Try Again
         </Button>
       )}

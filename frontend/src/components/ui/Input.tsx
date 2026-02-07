@@ -31,11 +31,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           `}
           aria-invalid={error ? "true" : undefined}
           aria-describedby={
-            error
-              ? `${inputId}-error`
-              : helperText
-                ? `${inputId}-helper`
-                : undefined
+            error ? `${inputId}-error` : helperText ? `${inputId}-helper` : undefined
           }
           {...props}
         />

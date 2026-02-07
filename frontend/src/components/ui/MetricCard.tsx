@@ -77,9 +77,7 @@ export function MetricCard({
     >
       {/* Top row: Icon + Label */}
       <div className="flex items-center justify-between mb-3">
-        <span className="text-sm font-medium text-gray-500 uppercase tracking-wide">
-          {label}
-        </span>
+        <span className="text-sm font-medium text-gray-500 uppercase tracking-wide">{label}</span>
         {icon && (
           <div
             className={`
@@ -94,9 +92,7 @@ export function MetricCard({
 
       {/* Main value */}
       <div className="flex items-baseline gap-2">
-        <span className="text-3xl font-bold text-gray-900 tracking-tight">
-          {value}
-        </span>
+        <span className="text-3xl font-bold text-gray-900 tracking-tight">{value}</span>
         {trend && (
           <span
             className={`

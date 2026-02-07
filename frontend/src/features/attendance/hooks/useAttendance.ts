@@ -12,8 +12,7 @@ import { getErrorMessage } from "@/services/api";
 export const attendanceKeys = {
   all: ["attendance"] as const,
   lists: () => [...attendanceKeys.all, "list"] as const,
-  list: (filters: Record<string, unknown>) =>
-    [...attendanceKeys.lists(), filters] as const,
+  list: (filters: Record<string, unknown>) => [...attendanceKeys.lists(), filters] as const,
   summary: () => [...attendanceKeys.all, "summary"] as const,
 };
 
@@ -37,10 +36,7 @@ export function useAttendance(filters?: {
   });
 }
 
-export function useAttendanceSummary(filters?: {
-  start_date?: string;
-  end_date?: string;
-}) {
+export function useAttendanceSummary(filters?: { start_date?: string; end_date?: string }) {
   return useQuery({
     queryKey: [...attendanceKeys.summary(), filters],
     queryFn: () => attendanceApi.getSummary(filters),
@@ -71,9 +67,7 @@ export function useBulkMarkAttendance() {
     onSuccess: (result) => {
       queryClient.invalidateQueries({ queryKey: attendanceKeys.all });
       queryClient.invalidateQueries({ queryKey: dashboardKeys.all });
-      toast.success(
-        `Attendance marked: ${result.created} created, ${result.updated} updated`,
-      );
+      toast.success(`Attendance marked: ${result.created} created, ${result.updated} updated`);
     },
     onError: (error) => {
       toast.error(getErrorMessage(error));

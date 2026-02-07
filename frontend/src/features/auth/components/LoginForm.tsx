@@ -33,9 +33,7 @@ export function LoginForm() {
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Header */}
       <div className="text-center mb-8">
-        <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
-          Welcome back
-        </h2>
+        <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Welcome back</h2>
         <p className="text-slate-500 mt-2">Sign in to your account</p>
       </div>
 

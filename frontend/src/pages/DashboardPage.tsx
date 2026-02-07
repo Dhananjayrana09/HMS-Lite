@@ -17,20 +17,9 @@ import {
   Clock,
 } from "lucide-react";
 import { MainLayout } from "@/layouts";
-import {
-  Button,
-  Modal,
-  MetricCard,
-  SectionCard,
-  ActionItem,
-  ProgressRow,
-} from "@/components/ui";
+import { Button, Modal, MetricCard, SectionCard, ActionItem, ProgressRow } from "@/components/ui";
 import { PageSpinner } from "@/components/feedback";
-import {
-  useDashboardStats,
-  useDepartmentStats,
-  MarkAttendanceForm,
-} from "@/features/attendance";
+import { useDashboardStats, useDepartmentStats, MarkAttendanceForm } from "@/features/attendance";
 import { useEmployeeStats, useDepartments } from "@/features/employees";
 
 // ============================================================================
@@ -42,12 +31,9 @@ export function DashboardPage() {
   const [isMarkAttendanceOpen, setIsMarkAttendanceOpen] = useState(false);
 
   // Data hooks
-  const { data: dashboardStats, isLoading: isLoadingDashboard } =
-    useDashboardStats();
-  const { data: employeeStats, isLoading: isLoadingEmployees } =
-    useEmployeeStats();
-  const { data: departmentStats, isLoading: isLoadingDepts } =
-    useDepartmentStats();
+  const { data: dashboardStats, isLoading: isLoadingDashboard } = useDashboardStats();
+  const { data: employeeStats, isLoading: isLoadingEmployees } = useEmployeeStats();
+  const { data: departmentStats, isLoading: isLoadingDepts } = useDepartmentStats();
   const { data: departments } = useDepartments();
 
   const isLoading = isLoadingDashboard || isLoadingEmployees;
@@ -58,8 +44,7 @@ export function DashboardPage() {
   const presentToday = dashboardStats?.today_present || 0;
   const absentToday = dashboardStats?.today_absent || 0;
   const onLeave = dashboardStats?.today_leave || 0;
-  const attendanceRate =
-    totalEmployees > 0 ? Math.round((presentToday / totalEmployees) * 100) : 0;
+  const attendanceRate = totalEmployees > 0 ? Math.round((presentToday / totalEmployees) * 100) : 0;
 
   // Format today's date nicely
   const today = new Date().toLocaleDateString("en-US", {
@@ -174,34 +159,26 @@ export function DashboardPage() {
                     <div className="w-2 h-2 rounded-full bg-emerald-500" />
                     <span className="text-sm text-gray-600">Present</span>
                   </div>
-                  <span className="text-sm font-semibold text-slate-900">
-                    {presentToday}
-                  </span>
+                  <span className="text-sm font-semibold text-slate-900">{presentToday}</span>
                 </div>
                 <div className="flex items-center justify-between py-2 border-b border-gray-100">
                   <div className="flex items-center gap-3">
                     <div className="w-2 h-2 rounded-full bg-rose-500" />
                     <span className="text-sm text-gray-600">Absent</span>
                   </div>
-                  <span className="text-sm font-semibold text-slate-900">
-                    {absentToday}
-                  </span>
+                  <span className="text-sm font-semibold text-slate-900">{absentToday}</span>
                 </div>
                 <div className="flex items-center justify-between py-2 border-b border-gray-100">
                   <div className="flex items-center gap-3">
                     <div className="w-2 h-2 rounded-full bg-violet-500" />
                     <span className="text-sm text-gray-600">On Leave</span>
                   </div>
-                  <span className="text-sm font-semibold text-slate-900">
-                    {onLeave}
-                  </span>
+                  <span className="text-sm font-semibold text-slate-900">{onLeave}</span>
                 </div>
                 <div className="flex items-center justify-between py-2">
                   <div className="flex items-center gap-3">
                     <Clock className="w-4 h-4 text-gray-400" />
-                    <span className="text-sm text-gray-600">
-                      Attendance Rate
-                    </span>
+                    <span className="text-sm text-gray-600">Attendance Rate</span>
                   </div>
                   <span
                     className={`text-sm font-bold ${
@@ -238,9 +215,7 @@ export function DashboardPage() {
               }
             >
               {isLoadingDepts ? (
-                <div className="py-12 text-center text-gray-400">
-                  Loading...
-                </div>
+                <div className="py-12 text-center text-gray-400">Loading...</div>
               ) : departmentStats && departmentStats.length > 0 ? (
                 <div className="divide-y divide-gray-100">
                   {departmentStats.map((dept) => (
@@ -270,9 +245,7 @@ export function DashboardPage() {
               ) : (
                 <div className="py-12 text-center">
                   <Building2 className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                  <p className="text-gray-500 font-medium">
-                    No departments yet
-                  </p>
+                  <p className="text-gray-500 font-medium">No departments yet</p>
                   <p className="text-sm text-gray-400 mt-1">
                     Add departments to see attendance breakdown
                   </p>
@@ -288,38 +261,24 @@ export function DashboardPage() {
         <section className="bg-linear-to-r from-indigo-600 to-indigo-700 rounded-2xl p-6 lg:p-8">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div>
-              <h2 className="text-lg font-semibold text-white">
-                Today's Summary
-              </h2>
+              <h2 className="text-lg font-semibold text-white">Today's Summary</h2>
               <p className="text-indigo-200 mt-1 max-w-lg">
-                {presentToday} of {totalEmployees} employees are present (
-                {attendanceRate}% attendance rate)
+                {presentToday} of {totalEmployees} employees are present ({attendanceRate}%
+                attendance rate)
               </p>
             </div>
             <div className="flex gap-8 lg:gap-12">
               <div className="text-center">
-                <p className="text-3xl font-bold text-white">
-                  {departments?.length || 0}
-                </p>
-                <p className="text-xs text-indigo-200 mt-1 uppercase tracking-wide">
-                  Departments
-                </p>
+                <p className="text-3xl font-bold text-white">{departments?.length || 0}</p>
+                <p className="text-xs text-indigo-200 mt-1 uppercase tracking-wide">Departments</p>
               </div>
               <div className="text-center">
-                <p className="text-3xl font-bold text-white">
-                  {attendanceRate}%
-                </p>
-                <p className="text-xs text-indigo-200 mt-1 uppercase tracking-wide">
-                  Attendance
-                </p>
+                <p className="text-3xl font-bold text-white">{attendanceRate}%</p>
+                <p className="text-xs text-indigo-200 mt-1 uppercase tracking-wide">Attendance</p>
               </div>
               <div className="text-center">
-                <p className="text-3xl font-bold text-white">
-                  {totalEmployees}
-                </p>
-                <p className="text-xs text-indigo-200 mt-1 uppercase tracking-wide">
-                  Employees
-                </p>
+                <p className="text-3xl font-bold text-white">{totalEmployees}</p>
+                <p className="text-xs text-indigo-200 mt-1 uppercase tracking-wide">Employees</p>
               </div>
             </div>
           </div>

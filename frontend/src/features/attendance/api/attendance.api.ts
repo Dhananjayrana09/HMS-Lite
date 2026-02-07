@@ -26,15 +26,10 @@ export const attendanceApi = {
   /**
    * Get paginated attendance records.
    */
-  getAll: async (
-    filters?: AttendanceFilters,
-  ): Promise<PaginatedResponse<Attendance>> => {
-    const { data } = await apiClient.get<PaginatedResponse<Attendance>>(
-      "/attendance/",
-      {
-        params: filters,
-      },
-    );
+  getAll: async (filters?: AttendanceFilters): Promise<PaginatedResponse<Attendance>> => {
+    const { data } = await apiClient.get<PaginatedResponse<Attendance>>("/attendance/", {
+      params: filters,
+    });
     return data;
   },
 
@@ -50,19 +45,14 @@ export const attendanceApi = {
    * Create a single attendance record.
    */
   create: async (attendance: CreateAttendanceDto): Promise<Attendance> => {
-    const { data } = await apiClient.post<Attendance>(
-      "/attendance/",
-      attendance,
-    );
+    const { data } = await apiClient.post<Attendance>("/attendance/", attendance);
     return data;
   },
 
   /**
    * Bulk mark attendance for multiple employees.
    */
-  bulkMark: async (
-    bulkData: BulkAttendanceDto,
-  ): Promise<{ created: number; updated: number }> => {
+  bulkMark: async (bulkData: BulkAttendanceDto): Promise<{ created: number; updated: number }> => {
     const { data } = await apiClient.post("/attendance/bulk_mark/", bulkData);
     return data;
   },
@@ -74,26 +64,17 @@ export const attendanceApi = {
     start_date?: string;
     end_date?: string;
   }): Promise<AttendanceSummary[]> => {
-    const { data } = await apiClient.get<AttendanceSummary[]>(
-      "/attendance/summary/",
-      {
-        params: filters,
-      },
-    );
+    const { data } = await apiClient.get<AttendanceSummary[]>("/attendance/summary/", {
+      params: filters,
+    });
     return data;
   },
 
   /**
    * Update attendance record.
    */
-  update: async (
-    id: number,
-    attendance: Partial<CreateAttendanceDto>,
-  ): Promise<Attendance> => {
-    const { data } = await apiClient.patch<Attendance>(
-      `/attendance/${id}/`,
-      attendance,
-    );
+  update: async (id: number, attendance: Partial<CreateAttendanceDto>): Promise<Attendance> => {
+    const { data } = await apiClient.patch<Attendance>(`/attendance/${id}/`, attendance);
     return data;
   },
 
@@ -110,9 +91,7 @@ export const dashboardApi = {
    * Get dashboard stats.
    */
   getStats: async (): Promise<DashboardStats> => {
-    const { data } = await apiClient.get<DashboardStats>(
-      "/attendance/dashboard/",
-    );
+    const { data } = await apiClient.get<DashboardStats>("/attendance/dashboard/");
     return data;
   },
 

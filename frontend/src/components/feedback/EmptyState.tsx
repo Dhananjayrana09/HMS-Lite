@@ -26,9 +26,7 @@ export function EmptyState({
         {icon || <FolderOpen className="w-8 h-8 text-gray-400" />}
       </div>
       <h3 className="text-lg font-medium text-gray-900 mb-1">{title}</h3>
-      <p className="text-sm text-gray-500 text-center max-w-sm mb-4">
-        {description}
-      </p>
+      <p className="text-sm text-gray-500 text-center max-w-sm mb-4">{description}</p>
       {actionLabel && onAction && (
         <Button onClick={onAction} leftIcon={<Plus className="w-4 h-4" />}>
           {actionLabel}
