@@ -14,18 +14,16 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses = {
-  primary:
-    "bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-800 shadow-sm",
-  secondary:
-    "bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 active:bg-gray-100",
-  danger: "bg-red-600 text-white hover:bg-red-700 active:bg-red-800 shadow-sm",
-  ghost: "text-gray-600 hover:bg-gray-100 active:bg-gray-200",
+  primary: "btn-primary",
+  secondary: "btn-secondary",
+  danger: "btn-danger",
+  ghost: "btn-ghost",
 };
 
 const sizeClasses = {
-  sm: "px-3 py-1.5 text-xs",
-  md: "px-4 py-2 text-sm",
-  lg: "px-6 py-3 text-base",
+  sm: "btn-sm",
+  md: "btn-md",
+  lg: "btn-lg",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -47,10 +45,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         className={`
-          inline-flex items-center justify-center font-medium rounded-lg
-          transition-all duration-200
-          focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2
-          disabled:opacity-50 disabled:cursor-not-allowed
+          btn
           ${variantClasses[variant]}
           ${sizeClasses[size]}
           ${className}
@@ -59,12 +54,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {isLoading ? (
-          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+          <Loader2 className="w-4 h-4 animate-spin" />
         ) : leftIcon ? (
-          <span className="mr-2">{leftIcon}</span>
+          <span className="shrink-0">{leftIcon}</span>
         ) : null}
         {children}
-        {rightIcon && !isLoading && <span className="ml-2">{rightIcon}</span>}
+        {rightIcon && !isLoading && (
+          <span className="shrink-0">{rightIcon}</span>
+        )}
       </button>
     );
   },

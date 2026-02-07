@@ -3,32 +3,43 @@
  */
 
 interface BadgeProps {
-  variant?: "success" | "warning" | "error" | "info" | "gray";
+  variant?: "success" | "warning" | "error" | "info" | "neutral" | "brand";
   children: React.ReactNode;
   className?: string;
+  /** Optional dot indicator */
+  dot?: boolean;
 }
 
 const variantClasses = {
-  success: "bg-green-100 text-green-800",
-  warning: "bg-yellow-100 text-yellow-800",
-  error: "bg-red-100 text-red-800",
-  info: "bg-blue-100 text-blue-800",
-  gray: "bg-gray-100 text-gray-800",
+  success: "badge-success",
+  warning: "badge-warning",
+  error: "badge-error",
+  info: "badge-info",
+  neutral: "badge-neutral",
+  brand: "badge-brand",
 };
 
 export function Badge({
-  variant = "gray",
+  variant = "neutral",
   children,
   className = "",
+  dot = false,
 }: BadgeProps) {
   return (
-    <span
-      className={`
-        inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
-        ${variantClasses[variant]}
-        ${className}
-      `}
-    >
+    <span className={`badge ${variantClasses[variant]} ${className}`}>
+      {dot && (
+        <span
+          className={`
+            w-1.5 h-1.5 rounded-full mr-1.5
+            ${variant === "success" ? "bg-emerald-500" : ""}
+            ${variant === "warning" ? "bg-amber-500" : ""}
+            ${variant === "error" ? "bg-red-500" : ""}
+            ${variant === "info" ? "bg-blue-500" : ""}
+            ${variant === "neutral" ? "bg-slate-400" : ""}
+            ${variant === "brand" ? "bg-brand-500" : ""}
+          `}
+        />
+      )}
       {children}
     </span>
   );

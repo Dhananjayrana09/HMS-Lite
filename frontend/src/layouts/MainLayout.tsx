@@ -11,10 +11,22 @@ interface MainLayoutProps {
 
 export function MainLayout({ children }: MainLayoutProps) {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-slate-50">
+      {/* Subtle gradient overlay */}
+      <div
+        className="fixed inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.03) 0%, transparent 50%)",
+        }}
+      />
+
+      {/* Sidebar */}
       <Sidebar />
-      <main className="ml-[260px] min-h-screen">
-        <div className="p-8">{children}</div>
+
+      {/* Main content */}
+      <main className="main-content relative">
+        <div className="animate-fade-in">{children}</div>
       </main>
     </div>
   );

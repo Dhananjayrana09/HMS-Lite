@@ -28,10 +28,16 @@ export function Table<T>({
 }: TableProps<T>) {
   if (isLoading) {
     return (
-      <div className="animate-pulse">
-        <div className="h-10 bg-gray-100 rounded mb-2" />
-        {[1, 2, 3].map((i) => (
-          <div key={i} className="h-16 bg-gray-50 rounded mb-2" />
+      <div className="p-4 space-y-3">
+        {/* Header skeleton */}
+        <div className="h-10 animate-shimmer rounded-lg" />
+        {/* Row skeletons */}
+        {[1, 2, 3, 4].map((i) => (
+          <div
+            key={i}
+            className="h-14 animate-shimmer rounded-lg"
+            style={{ animationDelay: `${i * 100}ms` }}
+          />
         ))}
       </div>
     );
@@ -39,40 +45,35 @@ export function Table<T>({
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-sm text-left">
+      <table className="table">
         <thead>
-          <tr className="bg-gray-50 border-b border-gray-200">
+          <tr>
             {columns.map((column) => (
-              <th
-                key={column.key}
-                className={`px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider ${column.className || ""}`}
-              >
+              <th key={column.key} className={column.className || ""}>
                 {column.header}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-100">
+        <tbody>
           {data.length === 0 ? (
             <tr>
               <td
                 colSpan={columns.length}
-                className="px-6 py-12 text-center text-gray-500"
+                className="px-5 py-12 text-center text-slate-400"
               >
                 {emptyMessage}
               </td>
             </tr>
           ) : (
-            data.map((item) => (
+            data.map((item, index) => (
               <tr
                 key={keyExtractor(item)}
-                className="hover:bg-gray-50 transition-colors"
+                className="animate-fade-in"
+                style={{ animationDelay: `${index * 30}ms` }}
               >
                 {columns.map((column) => (
-                  <td
-                    key={column.key}
-                    className={`px-6 py-4 whitespace-nowrap ${column.className || ""}`}
-                  >
+                  <td key={column.key} className={column.className || ""}>
                     {column.render
                       ? column.render(item)
                       : ((item as Record<string, unknown>)[

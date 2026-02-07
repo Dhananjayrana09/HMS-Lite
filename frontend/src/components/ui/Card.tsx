@@ -1,11 +1,13 @@
 /**
- * Card component for content containers.
+ * Card component with refined shadows and optional hover effect.
  */
 
 import { type HTMLAttributes, type ReactNode } from "react";
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
+  /** Whether to add hover lift effect */
+  hover?: boolean;
 }
 
 interface CardHeaderProps extends HTMLAttributes<HTMLDivElement> {
@@ -17,10 +19,19 @@ interface CardBodyProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
 }
 
-export function Card({ children, className = "", ...props }: CardProps) {
+interface CardFooterProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode;
+}
+
+export function Card({
+  children,
+  className = "",
+  hover = false,
+  ...props
+}: CardProps) {
   return (
     <div
-      className={`bg-white rounded-xl shadow-sm border border-gray-200 ${className}`}
+      className={`card ${hover ? "card-hover" : ""} ${className}`}
       {...props}
     >
       {children}
@@ -35,11 +46,8 @@ export function CardHeader({
   ...props
 }: CardHeaderProps) {
   return (
-    <div
-      className={`px-6 py-4 border-b border-gray-200 flex items-center justify-between ${className}`}
-      {...props}
-    >
-      <div className="font-semibold text-gray-900">{children}</div>
+    <div className={`card-header ${className}`} {...props}>
+      <div className="font-semibold text-slate-900">{children}</div>
       {action && <div>{action}</div>}
     </div>
   );
@@ -51,7 +59,19 @@ export function CardBody({
   ...props
 }: CardBodyProps) {
   return (
-    <div className={`p-6 ${className}`} {...props}>
+    <div className={`card-body ${className}`} {...props}>
+      {children}
+    </div>
+  );
+}
+
+export function CardFooter({
+  children,
+  className = "",
+  ...props
+}: CardFooterProps) {
+  return (
+    <div className={`card-footer ${className}`} {...props}>
       {children}
     </div>
   );

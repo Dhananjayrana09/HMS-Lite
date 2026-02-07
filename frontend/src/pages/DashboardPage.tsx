@@ -85,7 +85,7 @@ export function DashboardPage() {
         ================================================================ */}
         <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
             <p className="text-gray-500 mt-1 flex items-center gap-2">
               <Calendar className="w-4 h-4" />
               {today}
@@ -174,7 +174,7 @@ export function DashboardPage() {
                     <div className="w-2 h-2 rounded-full bg-emerald-500" />
                     <span className="text-sm text-gray-600">Present</span>
                   </div>
-                  <span className="text-sm font-semibold text-gray-900">
+                  <span className="text-sm font-semibold text-slate-900">
                     {presentToday}
                   </span>
                 </div>
@@ -183,7 +183,7 @@ export function DashboardPage() {
                     <div className="w-2 h-2 rounded-full bg-rose-500" />
                     <span className="text-sm text-gray-600">Absent</span>
                   </div>
-                  <span className="text-sm font-semibold text-gray-900">
+                  <span className="text-sm font-semibold text-slate-900">
                     {absentToday}
                   </span>
                 </div>
@@ -192,7 +192,7 @@ export function DashboardPage() {
                     <div className="w-2 h-2 rounded-full bg-violet-500" />
                     <span className="text-sm text-gray-600">On Leave</span>
                   </div>
-                  <span className="text-sm font-semibold text-gray-900">
+                  <span className="text-sm font-semibold text-slate-900">
                     {onLeave}
                   </span>
                 </div>

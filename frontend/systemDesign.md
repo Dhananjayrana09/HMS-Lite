@@ -1,8 +1,7 @@
 # System Design Document
 
 **Product:** HRMS Lite  
-**Author:** Dhananjay Pundir  
-**Type:** Full-Stack Coding Assignment
+**Author:** Dhananjay Pundir
 
 ---
 
