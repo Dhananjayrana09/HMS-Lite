@@ -31,13 +31,21 @@ class DepartmentViewSet(viewsets.ModelViewSet):
     update: PUT /api/employees/departments/{id}/
     destroy: DELETE /api/employees/departments/{id}/
     """
-    queryset = Department.objects.all()
     permission_classes = [IsAuthenticated]
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ['name']
     ordering_fields = ['name', 'created_at']
     ordering = ['name']
     pagination_class = None  # Return all departments without pagination
+
+    def get_queryset(self):
+        """Annotate employee count to avoid N+1 queries."""
+        return Department.objects.annotate(
+            employee_count=models.Count(
+                'employees',
+                filter=models.Q(employees__is_active=True)
+            )
+        )
 
     def get_serializer_class(self):
         if self.action == 'create':

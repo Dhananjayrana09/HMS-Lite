@@ -54,7 +54,7 @@ export function EmployeeTable({ employees, isLoading, onDelete }: EmployeeTableP
       key: "is_active",
       header: "Status",
       render: (employee: EmployeeListItem) => (
-        <Badge variant={employee.is_active ? "success" : "gray"}>
+        <Badge variant={employee.is_active ? "success" : "neutral"}>
           {employee.is_active ? "Active" : "Inactive"}
         </Badge>
       ),

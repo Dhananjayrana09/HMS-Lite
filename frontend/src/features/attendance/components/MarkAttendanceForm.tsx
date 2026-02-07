@@ -61,8 +61,9 @@ export function MarkAttendanceForm({ onSuccess, onCancel }: MarkAttendanceFormPr
   // Check if times should be disabled based on status
   const isTimeDisabled = STATUS_WITHOUT_TIMES.includes(formData.status);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
+  const handleChange = (e: { target: { value: string; name?: string } }) => {
+    const name = e.target.name || "";
+    const value = e.target.value;
     setFormData((prev) => {
       const newData = { ...prev, [name]: value };
 
@@ -144,13 +145,12 @@ export function MarkAttendanceForm({ onSuccess, onCancel }: MarkAttendanceFormPr
 
       <Select
         label="Employee"
-        name="employee"
+        id="employee"
         value={formData.employee}
-        onChange={handleChange}
+        onChange={(e) => handleChange({ target: { value: e.target.value, name: "employee" } })}
         options={employeeOptions}
         placeholder="Select employee"
         error={errors.employee}
-        required
       />
 
       <div className="grid grid-cols-2 gap-4">
@@ -165,12 +165,11 @@ export function MarkAttendanceForm({ onSuccess, onCancel }: MarkAttendanceFormPr
         />
         <Select
           label="Status"
-          name="status"
+          id="status"
           value={formData.status}
-          onChange={handleChange}
+          onChange={(e) => handleChange({ target: { value: e.target.value, name: "status" } })}
           options={statusOptions}
           error={errors.status}
-          required
         />
       </div>
 

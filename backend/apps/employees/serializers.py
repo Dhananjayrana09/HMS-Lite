@@ -2,21 +2,21 @@
 Employee serializers for CRUD operations.
 """
 
+import re
+from datetime import date
 from rest_framework import serializers
 from .models import Department, Employee
 
 
 class DepartmentSerializer(serializers.ModelSerializer):
     """Serializer for Department model."""
-    employee_count = serializers.SerializerMethodField()
+    # Use annotated count to avoid N+1 query
+    employee_count = serializers.IntegerField(read_only=True, default=0)
 
     class Meta:
         model = Department
         fields = ['id', 'name', 'description', 'is_active', 'employee_count', 'created_at']
         read_only_fields = ['id', 'created_at']
-
-    def get_employee_count(self, obj):
-        return obj.employees.filter(is_active=True).count()
 
 
 class DepartmentCreateSerializer(serializers.ModelSerializer):
@@ -78,9 +78,22 @@ class EmployeeCreateSerializer(serializers.ModelSerializer):
         ]
 
     def validate_employee_id(self, value):
+        # Validate format: EMP followed by 3+ digits
+        if not re.match(r'^EMP\d{3,}$', value.upper()):
+            raise serializers.ValidationError(
+                'Employee ID must be in format EMP followed by numbers (e.g., EMP001, EMP123).'
+            )
         if Employee.objects.filter(employee_id__iexact=value).exists():
             raise serializers.ValidationError('An employee with this ID already exists.')
         return value.upper()
+
+    def validate_hire_date(self, value):
+        """Ensure hire date is not in the future."""
+        if value > date.today():
+            raise serializers.ValidationError('Hire date cannot be in the future.')
+        if value.year < 1950:
+            raise serializers.ValidationError('Hire date seems too far in the past.')
+        return value
 
     def validate_email(self, value):
         if Employee.objects.filter(email__iexact=value).exists():

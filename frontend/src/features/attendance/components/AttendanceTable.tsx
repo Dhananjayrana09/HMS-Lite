@@ -12,7 +12,7 @@ interface AttendanceTableProps {
 
 const statusBadgeVariant: Record<
   AttendanceStatus,
-  "success" | "error" | "warning" | "info" | "gray"
+  "success" | "error" | "warning" | "info" | "neutral"
 > = {
   present: "success",
   absent: "error",

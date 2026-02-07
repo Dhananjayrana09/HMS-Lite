@@ -8,6 +8,7 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.throttling import AnonRateThrottle
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from .serializers import (
@@ -22,6 +23,16 @@ from .services import AuthService
 User = get_user_model()
 
 
+class LoginThrottle(AnonRateThrottle):
+    """Rate limit login attempts to prevent brute force attacks."""
+    rate = '5/min'
+
+
+class RegisterThrottle(AnonRateThrottle):
+    """Rate limit registration to prevent spam."""
+    rate = '3/min'
+
+
 class LoginView(TokenObtainPairView):
     """
     Login endpoint that returns JWT tokens.
@@ -29,8 +40,11 @@ class LoginView(TokenObtainPairView):
     POST /api/auth/login/
     Body: {"email": "user@example.com", "password": "secret"}
     Returns: {"access": "...", "refresh": "..."}
+    
+    Rate limited to 5 requests per minute per IP.
     """
     permission_classes = [AllowAny]
+    throttle_classes = [LoginThrottle]
     serializer_class = CustomTokenObtainPairSerializer
 
 
@@ -79,8 +93,11 @@ class RegisterView(APIView):
     
     POST /api/auth/register/
     Body: {"email": "...", "password": "...", "password_confirm": "...", "first_name": "...", "last_name": "..."}
+    
+    Rate limited to 3 requests per minute per IP.
     """
     permission_classes = [AllowAny]
+    throttle_classes = [RegisterThrottle]
 
     def post(self, request):
         serializer = RegisterSerializer(data=request.data)
