@@ -28,5 +28,8 @@ COPY . /app/
 # Expose port
 EXPOSE 8000
 
-# Run gunicorn
-CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000"]
+# Make startup script executable
+RUN chmod +x /app/start.sh
+
+# Run startup script (handles migrations + gunicorn)
+CMD ["/app/start.sh"]
