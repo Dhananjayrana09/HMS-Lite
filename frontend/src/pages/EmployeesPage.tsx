@@ -1,11 +1,11 @@
 /**
- * Employees page with debounced search and proper error handling.
+ * Employees page .
  */
 
 import { useState } from "react";
 import { Plus, Search, Users, AlertCircle } from "lucide-react";
 import { MainLayout } from "@/layouts";
-import { Card, CardBody, Button, Select, Modal } from "@/components/ui";
+import { Card, CardBody, Button, Select, Modal, Pagination } from "@/components/ui";
 import { PageSpinner, EmptyState } from "@/components/feedback";
 import {
   EmployeeTable,
@@ -17,9 +17,12 @@ import {
 import { useDebounce } from "@/hooks/useDebounce";
 import type { EmployeeListItem } from "@/features/employees/types";
 
+const PAGE_SIZE = 10;
+
 export function EmployeesPage() {
   const [search, setSearch] = useState("");
   const [departmentFilter, setDepartmentFilter] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState<EmployeeListItem | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -35,6 +38,8 @@ export function EmployeesPage() {
   } = useEmployees({
     search: debouncedSearch || undefined,
     department: departmentFilter ? parseInt(departmentFilter, 10) : undefined,
+    page: currentPage,
+    page_size: PAGE_SIZE,
   });
   const deleteEmployee = useDeleteEmployee();
 
@@ -42,6 +47,17 @@ export function EmployeesPage() {
     { value: "", label: "All Departments" },
     ...(departments?.map((d) => ({ value: d.id, label: d.name })) || []),
   ];
+
+  // Reset to page 1 when filters change
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    setCurrentPage(1);
+  };
+
+  const handleDepartmentChange = (value: string) => {
+    setDepartmentFilter(value);
+    setCurrentPage(1);
+  };
 
   const handleDelete = async () => {
     if (!deleteConfirm) return;
@@ -66,6 +82,7 @@ export function EmployeesPage() {
   };
 
   const employees = employeesData?.results || [];
+  const totalCount = employeesData?.count || 0;
 
   return (
     <MainLayout>
@@ -91,7 +108,7 @@ export function EmployeesPage() {
                   type="text"
                   placeholder="Search employees..."
                   value={search}
-                  onChange={(e) => setSearch(e.target.value)}
+                  onChange={(e) => handleSearchChange(e.target.value)}
                   className="input"
                   style={{ paddingLeft: "2.5rem" }}
                 />
@@ -101,7 +118,7 @@ export function EmployeesPage() {
               <Select
                 options={departmentOptions}
                 value={departmentFilter}
-                onChange={(e) => setDepartmentFilter(e.target.value)}
+                onChange={(e) => handleDepartmentChange(e.target.value)}
                 placeholder="All Departments"
               />
             </div>
@@ -127,11 +144,19 @@ export function EmployeesPage() {
               icon={<Search className="w-12 h-12" />}
             />
           ) : (
-            <EmployeeTable
-              employees={employees}
-              isLoading={isLoading}
-              onDelete={(employee) => setDeleteConfirm(employee)}
-            />
+            <>
+              <EmployeeTable
+                employees={employees}
+                isLoading={isLoading}
+                onDelete={(employee) => setDeleteConfirm(employee)}
+              />
+              <Pagination
+                currentPage={currentPage}
+                totalItems={totalCount}
+                pageSize={PAGE_SIZE}
+                onPageChange={setCurrentPage}
+              />
+            </>
           )}
         </Card>
 

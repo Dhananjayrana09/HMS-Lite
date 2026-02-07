@@ -74,7 +74,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
           className="text-center text-brand-200/60 text-sm mt-8 animate-fade-in"
           style={{ animationDelay: "200ms" }}
         >
-          © {new Date().getFullYear()} HRMS Lite. Built with ❤️
+          © {new Date().getFullYear()} HRMS Lite.
         </p>
       </div>
     </div>

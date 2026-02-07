@@ -23,7 +23,12 @@ export const departmentKeys = {
 };
 
 // Employees hooks
-export function useEmployees(filters?: { department?: number; search?: string }) {
+export function useEmployees(filters?: {
+  department?: number;
+  search?: string;
+  page?: number;
+  page_size?: number;
+}) {
   return useQuery({
     queryKey: employeeKeys.list(filters || {}),
     queryFn: () => employeesApi.getAll(filters),

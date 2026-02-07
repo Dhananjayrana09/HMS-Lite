@@ -29,6 +29,8 @@ export function useAttendance(filters?: {
   date?: string;
   start_date?: string;
   end_date?: string;
+  page?: number;
+  page_size?: number;
 }) {
   return useQuery({
     queryKey: attendanceKeys.list(filters || {}),

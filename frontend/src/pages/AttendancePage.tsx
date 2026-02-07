@@ -5,14 +5,17 @@
 import { useState } from "react";
 import { Plus, ClipboardList } from "lucide-react";
 import { MainLayout } from "@/layouts";
-import { Card, CardBody, Button, Select, Modal } from "@/components/ui";
+import { Card, CardBody, Button, Select, Modal, Pagination } from "@/components/ui";
 import { PageSpinner, EmptyState } from "@/components/feedback";
 import { AttendanceTable, MarkAttendanceForm, useAttendance } from "@/features/attendance";
 import { useEmployees } from "@/features/employees";
 
+const PAGE_SIZE = 10;
+
 export function AttendancePage() {
   const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
   const [employeeFilter, setEmployeeFilter] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
   const [isMarkModalOpen, setIsMarkModalOpen] = useState(false);
 
   const { data: employeesData } = useEmployees();
@@ -23,6 +26,8 @@ export function AttendancePage() {
   } = useAttendance({
     date: date || undefined,
     employee: employeeFilter ? parseInt(employeeFilter, 10) : undefined,
+    page: currentPage,
+    page_size: PAGE_SIZE,
   });
 
   const employeeOptions = [
@@ -33,7 +38,25 @@ export function AttendancePage() {
     })) || []),
   ];
 
+  // Reset to page 1 when filters change
+  const handleDateChange = (value: string) => {
+    setDate(value);
+    setCurrentPage(1);
+  };
+
+  const handleEmployeeChange = (value: string) => {
+    setEmployeeFilter(value);
+    setCurrentPage(1);
+  };
+
+  const handleResetFilters = () => {
+    setDate(new Date().toISOString().split("T")[0]);
+    setEmployeeFilter("");
+    setCurrentPage(1);
+  };
+
   const attendance = attendanceData?.results || [];
+  const totalCount = attendanceData?.count || 0;
 
   return (
     <MainLayout>
@@ -58,7 +81,7 @@ export function AttendancePage() {
                 <input
                   type="date"
                   value={date}
-                  onChange={(e) => setDate(e.target.value)}
+                  onChange={(e) => handleDateChange(e.target.value)}
                   className="input pl-10"
                 />
               </div>
@@ -68,18 +91,12 @@ export function AttendancePage() {
               <Select
                 options={employeeOptions}
                 value={employeeFilter}
-                onChange={(e) => setEmployeeFilter(e.target.value)}
+                onChange={(e) => handleEmployeeChange(e.target.value)}
                 placeholder="All Employees"
               />
             </div>
             <div className="flex-1" />
-            <Button
-              variant="secondary"
-              onClick={() => {
-                setDate(new Date().toISOString().split("T")[0]);
-                setEmployeeFilter("");
-              }}
-            >
+            <Button variant="secondary" onClick={handleResetFilters}>
               Reset Filters
             </Button>
           </CardBody>
@@ -98,7 +115,15 @@ export function AttendancePage() {
               icon={<ClipboardList className="w-12 h-12" />}
             />
           ) : (
-            <AttendanceTable attendance={attendance} isLoading={isLoading} />
+            <>
+              <AttendanceTable attendance={attendance} isLoading={isLoading} />
+              <Pagination
+                currentPage={currentPage}
+                totalItems={totalCount}
+                pageSize={PAGE_SIZE}
+                onPageChange={setCurrentPage}
+              />
+            </>
           )}
         </Card>
 

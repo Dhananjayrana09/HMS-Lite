@@ -26,3 +26,6 @@ export type { ActionItemProps } from "./ActionItem";
 
 export { ProgressRow } from "./ProgressRow";
 export type { ProgressRowProps } from "./ProgressRow";
+
+export { Pagination } from "./Pagination";
+export type { PaginationProps } from "./Pagination";
